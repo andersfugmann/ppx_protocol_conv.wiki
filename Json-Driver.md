@@ -1,5 +1,6 @@
 # Json Driver
 Maps to and from `Yojson.Safe.t`.
+
 Package `ppx_protocol_conv_json`
 
 ## Options
@@ -7,18 +8,20 @@ Standard options mimics that of `ppx_deriving_yojson`, except that
 Constructors without arguments are serialized to a string rather than
 a list.
 
-To set options to create output compatible with `ppx_deriving_yojson` use
+To set options to create a driver compatible with `ppx_deriving_yojson` use
 ```ocaml
-module Json = Json.Make(
+open Protocol_conv_json 
+module Yojson = Json.Make(
   struct
-    let field_name str = str
+    include Ppx_protocol_driver.Default_parameters
     let singleton_constr_as_string = false
     let omit_default_values = true
-  end)
+  end : Ppx_protocol_driver.Parameters)
 ```
+The module `Json.Yojson` provides a module with the above parameters set for convenience.
+
 See [Parameters](https://andersfugmann.github.io/ppx_protocol_conv/ppx_protocol_conv/Ppx_protocol_driver/module-type-Parameters/index.html)
 for a description of possible options.
-
 
 ## Types
 
