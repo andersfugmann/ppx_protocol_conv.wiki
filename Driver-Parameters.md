@@ -11,13 +11,13 @@ To change the default behavior do:
 ``` 
 module MyJsonDriver = Json.Make(
   struct
-    (** Uppercase all record field names *)
+    (* Uppercase all record field names *)
     let field_name name = String.uppercase_ascii 
     
-    (** Lowercase all variant names *)
+    (* Lowercase all variant names *)
     let variant_name name = String.lowercase_ascii
 
-    (** Constructors that takes no arguments are serialized as a string *)
+    (* Constructors that takes no arguments are serialized as a string *)
     let constructors_without_arguments_as_string = true 
 
     (* Emit all values, even if they match the default values in ([@default x]) tag *)
