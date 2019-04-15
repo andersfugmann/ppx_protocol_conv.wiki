@@ -29,8 +29,8 @@ let () =
 
 The above example uses the `Json` driver to serialize / deserialize 
 The following drivers are provided:
-* [[json|driver-json]]
-* [[jsonm|driver-jsonm]]
-* [[yaml|driver-yaml]]
-* [[msgpack|driver-msgpack]]
-* [[xml_light|driver-xml_light]]
+* [[json|Json-Driver]]
+* [[jsonm|Jsonm-Driver]]
+* [[yaml|Yaml-Driver]]
+* [[msgpack|Msgpack-Driver]]
+* [[xml_light|Xml_light-Driver]]
