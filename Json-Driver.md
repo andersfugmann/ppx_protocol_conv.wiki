@@ -19,7 +19,7 @@ module Yojson = Json.Make(
   end : Ppx_protocol_driver.Parameters)
 ```
 The module `Json.Yojson` provides a module with the above parameters set for convenience.
-For speed comparrison, see the [[benchmarks]] page.
+For speed comparison, see the [[benchmarks]] page.
 
 See [Parameters](https://andersfugmann.github.io/ppx_protocol_conv/ppx_protocol_conv/Ppx_protocol_driver/module-type-Parameters/index.html)
 for a description of possible options.
