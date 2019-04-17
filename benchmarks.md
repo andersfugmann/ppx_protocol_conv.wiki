@@ -1,10 +1,12 @@
 # Benchmarks
-Below is a table of tests which compare the `ppx_protocol_dirver_json` to `ppx_deriving_yojson`.
-On large structures  ppx_protocol_conv` is ~2-3x slower than `ppx_deriving_yojson` for both serialization and de-serialization. This is mostly due to the extra in-directions made, as `ppx_protocol_conv` needs to call though a 'driver'. Still, numbers are in 
+Below is a table comparing `ppx_protocol_driver_json` to `ppx_deriving_yojson`.
+On large structures `ppx_protocol_conv` is ~2x slower than `ppx_deriving_yojson` for both serialization and de-serialization. This is mostly due to the extra in-directions made, as `ppx_protocol_conv` needs to call though a 'driver'. 
 
-Records and variants are significantly slower (x5) in deserilialization tests. I speculate that this is due to OCamls highly optimized pattern matching. `Ppx_deriving_yojson` uses string pattern matches for de-serializing records and variants. As `ppx_protocol_conv` allows full control of the serialized field names, it uses an hashtable to map field-names to constructors. 
+Records and variants are significantly slower (x5) in deserilialization tests. I speculate that this is due to Ocamls highly optimized string pattern matching. `Ppx_deriving_yojson` uses string pattern matches for de-serializing records and variants. As `ppx_protocol_conv` allows full control of the serialized field names, it uses an hashtable to map field names and constructor/variant names. 
 
+Below is the output from `make bench`. 
 ```
+$ make bench
 ┌──────────────────────────────┬──────────┬─────────┬────────────┐
 │ Name                         │ Time/Run │ mWd/Run │ Percentage │
 ├──────────────────────────────┼──────────┼─────────┼────────────┤
