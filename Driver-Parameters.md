@@ -8,7 +8,7 @@ The following provided drivers shares a common framework, which allows users to 
  * [[Yaml driver|Yaml-Driver]]
 
 To change the default behavior do:
-``` 
+```ocaml 
 module MyJsonDriver = Json.Make(
   struct
     (* Uppercase all record field names *)
