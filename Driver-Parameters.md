@@ -21,7 +21,7 @@ module MyJsonDriver = Json.Make(
     let constructors_without_arguments_as_string = true 
 
     (* Emit all values, even if they match the default values in ([@default x]) tag *)
-    let omit_default_values = false (* Fields with tag [@default x], where the x matches the 
+    let omit_default_values = false (* Fields with tag [@default x], where the x matches the given value *)
 
     (* Lazy value are deserialised only when forced. Note that forcing the value may raise an exception,
        if the subtype could not be deserialised *) 
